@@ -61,25 +61,25 @@
         .cards-row {
             display: flex;
             justify-content: space-between;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 40px;
             flex-wrap: wrap;
         }
         .card {
             flex: 1;
-            min-width: 160px;
+            min-width: 140px;
             text-align: center;
             padding: 20px 10px;
             border-top: 1px solid #444;
             border-bottom: 1px solid #444;
         }
         .card-label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #b0b0b0;
             margin-bottom: 8px;
         }
         .card-value {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 500;
             color: #ffffff;
         }
@@ -154,6 +154,9 @@
             text-align: center;
             outline: none;
         }
+        .highlight {
+            color: #4ade80;
+        }
         @media (max-width: 768px) {
             .controls-section {
                 grid-template-columns: 1fr;
@@ -162,7 +165,7 @@
                 gap: 10px;
             }
             .card {
-                min-width: 140px;
+                min-width: 130px;
             }
         }
     </style>
@@ -196,6 +199,10 @@
                     <td>Odottu voitto</td>
                     <td id="profit">587 €/m²</td>
                 </tr>
+                <tr>
+                    <td><strong>Remontoidun asunnon myyntihinta</strong></td>
+                    <td id="sale-price" class="highlight"><strong>4500 €/m²</strong></td>
+                </tr>
             </tbody>
         </table>
 
@@ -215,6 +222,10 @@
             <div class="card">
                 <div class="card-label">Voitto</div>
                 <div class="card-value" id="card-profit">587 €/m²</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Myyntihinta rem. asunto</div>
+                <div class="card-value highlight" id="card-sale-price">4500 €/m²</div>
             </div>
         </div>
 
@@ -264,10 +275,12 @@
         const discountEl = document.getElementById('discount');
         const totalInvestEl = document.getElementById('total-invest');
         const profitEl = document.getElementById('profit');
+        const salePriceEl = document.getElementById('sale-price');
         const cardMaxPriceEl = document.getElementById('card-max-price');
         const cardDiscountEl = document.getElementById('card-discount');
         const cardTotalInvestEl = document.getElementById('card-total-invest');
         const cardProfitEl = document.getElementById('card-profit');
+        const cardSalePriceEl = document.getElementById('card-sale-price');
 
         function calculate() {
             const marketPrice = parseFloat(marketPriceSlider.value);
@@ -281,16 +294,19 @@
             const maxPurchasePrice = totalInvestment - renovationCost;
             const discount = ((marketPrice - maxPurchasePrice) / marketPrice) * 100;
             const profit = targetProfit;
+            const salePrice = futureValue;
 
             maxPriceEl.textContent = Math.round(maxPurchasePrice) + ' €/m²';
             discountEl.textContent = discount.toFixed(1) + ' %';
             totalInvestEl.textContent = Math.round(totalInvestment) + ' €/m²';
             profitEl.textContent = Math.round(profit) + ' €/m²';
+            salePriceEl.innerHTML = '<strong>' + Math.round(salePrice) + ' €/m²</strong>';
 
             cardMaxPriceEl.textContent = Math.round(maxPurchasePrice) + ' €/m²';
             cardDiscountEl.textContent = discount.toFixed(1) + ' %';
             cardTotalInvestEl.textContent = Math.round(totalInvestment) + ' €/m²';
             cardProfitEl.textContent = Math.round(profit) + ' €/m²';
+            cardSalePriceEl.textContent = Math.round(salePrice) + ' €/m²';
         }
 
         function syncSliderInput(slider, input) {
